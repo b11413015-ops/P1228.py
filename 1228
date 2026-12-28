@@ -1,0 +1,15 @@
+from google import genai
+
+client = genai.Client(api_key=open("GEMINI_API_KEY.txt").read().strip())
+style = "嚴肅又認真"
+
+Student = input("李敬華問：")
+with open("info.txt", "r", encoding="utf-8") as f:
+    book = f.read()
+
+SP = f"我是健行科技大學資工系大學二年級，20歲，水瓶座。用{style}口氣，照資料回答：{book}"#回答規則：請用資料(info.txt)裡的資訊回答，禁止使用網路瀏覽器上的任意資訊回答。
+
+G = client.interactions.create(model="gemini-3.5-flash", 
+                               system_instruction = SP, input=Student)
+
+print("Gemini：", G.output_text)
